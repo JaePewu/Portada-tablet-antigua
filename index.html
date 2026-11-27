@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Inicio de Mamá</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fdf6ec; color: #3b2a1a;
+    font-family: "Roboto", "Helvetica Neue", Arial, sans-serif; }
+  .top { background: #7a3e2b; color: #fff; text-align: center; padding: 18px 10px 14px; }
+  #hora { font-size: 64px; font-weight: bold; line-height: 1; }
+  #fecha { font-size: 24px; margin-top: 6px; }
+  #saludo { font-size: 22px; margin-top: 4px; opacity: .9; }
+  .grid { padding: 12px 6px; text-align: center; }
+  a.btn { display: inline-block; vertical-align: top; width: 44%; margin: 2%;
+    padding: 22px 0; border-radius: 18px; color: #fff; text-decoration: none;
+    font-size: 26px; font-weight: bold; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  a.btn span { display: block; font-size: 46px; margin-bottom: 6px; }
+  a.btn:active { position: relative; top: 3px; box-shadow: none; }
+  .c1 { background: #c0392b; } .c2 { background: #8e44ad; }
+  .c3 { background: #d35400; } .c4 { background: #2471a3; }
+  .c5 { background: #1e8449; } .c6 { background: #b7950b; }
+  .buscar { padding: 16px 4% 4px; text-align: center; }
+  .buscar input { box-sizing: border-box; width: 100%; font-size: 28px; padding: 16px 14px;
+    border: 3px solid #7a3e2b; border-radius: 16px; background: #fff; color: #3b2a1a;
+    -webkit-appearance: none; }
+  .buscar button { box-sizing: border-box; width: 100%; margin-top: 10px; font-size: 28px;
+    font-weight: bold; padding: 16px 0; border: 0; border-radius: 16px; background: #7a3e2b;
+    color: #fff; -webkit-appearance: none; }
+  .buscar button:active { background: #5c2d1f; }
+  .pie { text-align: center; font-size: 16px; color: #8a7563; padding: 6px 10px 18px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div id="hora">--:--</div>
+    <div id="fecha"></div>
+    <div id="saludo"></div>
+  </div>
+
+  <form class="buscar" action="https://m.youtube.com/results" method="get" onsubmit="return revisar();">
+    <input id="q" type="search" name="search_query" placeholder="¿Qué quieres ver?"
+           autocomplete="off" autocorrect="off" spellcheck="false">
+    <button type="submit">&#128269; Buscar</button>
+  </form>
+
+  <div class="grid">
+    <!-- Para cambiar un botón: edita el texto y lo que va después de search_query= (usa + en vez de espacios) -->
+    <a class="btn c1" href="https://m.youtube.com/"><span>&#9654;</span>YouTube</a>
+    <a class="btn c2" href="https://m.youtube.com/results?search_query=musica+romantica+en+espa%C3%B1ol"><span>&#9835;</span>Música</a>
+    <a class="btn c3" href="https://m.youtube.com/results?search_query=recetas+faciles+chilenas"><span>&#9832;</span>Recetas</a>
+    <a class="btn c4" href="https://m.youtube.com/results?search_query=noticias+chile+hoy"><span>&#9993;</span>Noticias</a>
+    <a class="btn c5" href="https://m.youtube.com/results?search_query=manualidades+faciles"><span>&#10047;</span>Manualidades</a>
+    <a class="btn c6" href="https://m.youtube.com/results?search_query=humor+chileno"><span>&#9786;</span>Humor</a>
+  </div>
+
+  <div class="pie">Hecho con cariño por Jae</div>
+
+<script>
+  var DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio",
+               "agosto","septiembre","octubre","noviembre","diciembre"];
+  function dos(n) { return n < 10 ? "0" + n : "" + n; }
+  function tic() {
+    var d = new Date(), h = d.getHours();
+    document.getElementById("hora").innerHTML = dos(h) + ":" + dos(d.getMinutes());
+    var dia = DIAS[d.getDay()];
+    document.getElementById("fecha").innerHTML =
+      dia.charAt(0).toUpperCase() + dia.slice(1) + " " + d.getDate() + " de " + MESES[d.getMonth()];
+    document.getElementById("saludo").innerHTML =
+      h < 12 ? "Buenos días, mamá" : (h < 20 ? "Buenas tardes, mamá" : "Buenas noches, mamá");
+  }
+  tic();
+  setInterval(tic, 10000);
+
+  // No buscar si el cuadro esta vacio
+  function revisar() {
+    var q = document.getElementById("q");
+    if (!q.value.replace(/\s/g, "")) { q.focus(); return false; }
+    q.blur();
+    return true;
+  }
+  // Al volver a la portada (boton atras), dejar el buscador limpio
+  window.onpageshow = function () { document.getElementById("q").value = ""; };
+</script>
+</body>
+</html>
